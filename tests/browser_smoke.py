@@ -49,6 +49,31 @@ def main():
                 page.set_viewport_size({"width": 390, "height": 844})
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 page.screenshot(path=str(screenshots / "mobile.png"), full_page=True)
+                page.locator("#search").fill("mackay bridge")
+                assert page.locator("#bridge").input_value() == "mackay"
+                assert page.locator("#related button").count() == 3
+                assert page.locator("#finding").inner_text().startswith("Halifax Harbour Bridges")
+                assert page.locator("#csv").is_hidden() and page.locator("#type").is_hidden()
+                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+                page.screenshot(path=str(screenshots / "mackay.png"), full_page=True)
+                page.locator("#related button").filter(has_text="HFX451").click()
+                assert "2022-12-13" in page.locator("#visits").inner_text()
+                assert "Neither rating" in page.locator("#related").inner_text()
+                page.locator("#related button").filter(has_text="HFX457").click()
+                assert "2019-06-27" in page.locator("#visits").inner_text()
+                page.locator("#search").fill("McKay Bridge")
+                assert page.locator("#bridge").input_value() == "mackay"
+                page.locator("#search").fill("macdonald bridge")
+                assert "Angus L." in page.locator("#structure").inner_text()
+                assert "Big Lift" in page.locator("#details").inner_text()
+                assert page.locator("#visits tr").count() == 0
+                page.locator("#scope").select_option("both")
+                assert page.locator("#bridge option").count() == 0
+                page.locator("a[href='?id=mackay']").first.click()
+                assert page.locator("#bridge").input_value() == "mackay"
+                page.locator("#permalink a").first.click()
+                page.locator("#related button").first.wait_for()
+                assert page.locator("#bridge").input_value() == "mackay"
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: source records, filters, CSV download and mobile layout")

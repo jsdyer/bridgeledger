@@ -24,7 +24,23 @@ def rating(level, value):
 
 def publish_profiles(stage, tool):
     data = json.loads((stage / "data/edition.json").read_text())
+    harbour = json.loads((stage / "data/harbour.json").read_text())
     records = []
+    base = tool["url"]
+    for crossing, other in (harbour["crossings"], reversed(harbour["crossings"])):
+        key, name = crossing["id"], crossing["name"]
+        body = ('<h2>What inspection information is available?</h2><p>' + escape(harbour["coverage"])
+                + ' ' + link(harbour["inspectionSource"], "How annual inspections guide maintenance") + '</p>')
+        if key == "mackay":
+            body += '<h2>Why does MacKay appear on two road records?</h2><p>' + escape(harbour["distinction"]) + '</p>'
+            for code, road in harbour["approaches"].items():
+                body += '<p>' + link(base + '?id=' + code + '&level=all', code + ' · ' + road + ' inspections') + '</p>'
+        body += ('<h2>Bridge history</h2><p>' + escape(crossing["event"]) + '</p><p>'
+                 + link(crossing["eventSource"], crossing["eventLabel"]) + ' · '
+                 + link(crossing["history"], "History and dimensions from Halifax Harbour Bridges") + '</p><p>'
+                 + link(base + '?id=' + key, "Open " + name + " in Bridge Ledger") + ' · '
+                 + link(base + 'bridges/' + other["id"] + '/', other["name"]) + '</p>')
+        records.append((key, name + " · Harbour crossing profile", name + " across Halifax Harbour", crossing["intro"], body))
     for bridge in data["bridges"]:
         identifier, name = bridge["id"], bridge["name"]
         histories = {level: comparable(bridge["visits"], level) for level in ("1", "2")}
@@ -38,6 +54,10 @@ def publish_profiles(stage, tool):
                  f"{rating(level, first['rating'])} at {name} on {first['date']} and "
                  f"{rating(level, last['rating'])} on {last['date']}.")
         body = ""
+        if identifier in harbour["approaches"]:
+            body = ('<p>' + escape(harbour["distinction"]) + ' '
+                    + link(base + 'bridges/mackay/', "See the MacKay harbour crossing") + '</p>')
+            intro = "This rating covers a road structure by the MacKay Bridge. " + intro
         for level, visits in histories.items():
             caption = "General inspections (Level 1)" if level == "1" else "Detailed inspections (Level 2)"
             body += table(caption, ["Inspection date", "Finalised rating"],
@@ -55,5 +75,5 @@ def publish_profiles(stage, tool):
             body += '<p>' + link('/halifaxtimelens/', 'Explore historical aerial photographs of Halifax') + '</p>'
         title = f"{name} ({identifier}) inspection history"
         records.append((slug(identifier), f"{name} · {identifier}", title, intro, body))
-    publish(stage, tool, "bridges", "Historical Nova Scotia bridge inspections by structure",
-            "Choose a bridge in Halifax or Annapolis County with finalised ratings on at least two dates on the same inspection scale.", records)
+    publish(stage, tool, "bridges", "Nova Scotia bridge histories",
+            "The MacKay and Macdonald profiles describe the Halifax Harbour crossings without ratings. Other entries compare historical inspections in Halifax or Annapolis County on the same scale.", records)

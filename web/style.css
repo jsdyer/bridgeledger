@@ -254,3 +254,10 @@ ul.sources li {
     font-size: 1rem;
   }
 }
+#type select { max-width: 22rem; }
+#related { margin-bottom: 1.25rem; }
+#related .actions { align-items: stretch; gap: .45rem; }
+#related button { text-align: left; flex: 1 1 13rem; }
+#related button[aria-pressed="true"] { background: var(--ink); color: white; }
+#structure, button { overflow-wrap: anywhere; }
+#permalink { margin-top: 1rem; }

@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="description" content="{{DESCRIPTION}}" />
-    <title>Nova Scotia Bridge Inspection History · CoolCode</title>
+    <title>Halifax Harbour Bridges and Nova Scotia Inspection History · CoolCode</title>
     <link rel="stylesheet" href="./style.css" />
     <script type="module" src="./app.mjs"></script>
   <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
@@ -20,8 +20,7 @@
         <div class="mast">
           <h1>{{TITLE}}</h1>
           <p>
-            Find a structure in Halifax or Annapolis County and compare
-            inspections from two released Nova Scotia Public Works files.
+            Compare historical inspections in Halifax and Annapolis counties. The two Halifax Harbour crossings have separate profiles with bridge histories and no ratings.
           </p>
         </div>
       </div>
@@ -30,14 +29,21 @@
       <p id="edition" role="status">Loading the published records…</p>
       <section>
         <h2>Look up a bridge</h2>
+        <p>Looking for the Halifax–Dartmouth crossings? Open either bridge, or try a structure with dated inspections.</p>
+        <p class="actions">
+          <a href="?id=mackay">MacKay Bridge</a>
+          <a href="?id=macdonald">Macdonald Bridge</a>
+          <a href="?id=HFX146">Shad Bay inspections</a>
+          <a href="?id=ANN002">Anderson Brook inspections</a>
+        </p>
         <div class="controls">
           <label class="wide"
             >Bridge name or structure ID<input
               type="search"
               id="search"
-              placeholder="Anderson Brook, Shad Bay, HFX146…" /></label
+              placeholder="MacKay, Macdonald, Shad Bay, HFX146…" /></label
           ><label>Records in view<select id="scope"></select></label
-          ><label>Inspection type<select id="level"></select></label>
+          >
         </div>
         <div class="controls">
           <label class="wide"
@@ -45,9 +51,14 @@
           ></label>
         </div>
         <p id="matchcount" class="hint" role="status"></p>
-        <h2 id="structure"></h2>
+        <div id="related"></div>
+        <h2 id="structure" tabindex="-1"></h2>
+        <p id="context"></p>
+        <label id="type">Inspection type<select id="level"></select></label>
         <p id="location"></p>
         <div id="finding" class="feature" aria-live="polite"></div>
+        <div id="details"></div>
+        <div id="records">
         <div
           class="scroll"
           tabindex="0"
@@ -62,8 +73,10 @@
         <button type="button" id="csv">
           Download the selected inspections
         </button>
+        </div>
+        <p id="permalink"></p>
       </section>
-      <section>
+      <section id="ratings">
         <h2>Read the ratings</h2>
         <p>
           Level 1 is a general inspection on a three-point scale. Level 2 uses a
@@ -84,7 +97,7 @@
       <h2>Sources &amp; method</h2>
       <p>
         The 2020 extract covers Halifax and Annapolis structure IDs. The 2023
-        selection contains reviewed rows from three scan pages. Each release
+        selection contains reviewed rows from four scan pages. Each release
         captures the latest inspection of each type available to the department
         at that time. These historical records describe what inspectors recorded
         on the dates shown. Consult Public Works for current conditions.
@@ -101,7 +114,7 @@
         >
       </p>
       <p>
-        <a href="{{SOURCE_URL}}#readme">Read the full guide and data notes</a>
+        <a href="./bridges/mackay/">MacKay Bridge profile</a> · <a href="./bridges/macdonald/">Macdonald Bridge profile</a> · <a href="{{SOURCE_URL}}#readme">Read the full guide and data notes</a>
       </p>
      <a href="https://coolcode.ca/report/?tool=bridgeledger" referrerpolicy="no-referrer">Report an issue</a></footer>
   </body>

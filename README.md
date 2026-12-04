@@ -1,20 +1,24 @@
 # Bridge Ledger
 
-Find a named bridge in the Halifax and Annapolis County records. Compare dated ratings within one inspection type and open the relevant page of the original release.
+Look up both Halifax Harbour crossings and search road structures in Halifax and Annapolis counties. Compare dated ratings within one inspection type and open the relevant page of the original release.
 
 [Open Bridge Ledger](https://coolcode.ca/bridgeledger/)
 
 ## Try it
 
 <!-- coolcode:guide -->
-Anderson Brook Bridge in Annapolis County received a general rating of Good on April 22, 2020 and Fair on April 26, 2023. Its detailed inspections use a separate scale. The place link comes from a unique match on the provincial structure ID.
+Search MacKay to see the harbour crossing alongside two distinct road structures. Only the Barrington Street structure and the exit ramp have ratings here. Search Macdonald or Old Bridge for the other harbour crossing. For a comparison, Anderson Brook Bridge in Annapolis County received a general rating of Good on April 22, 2020 and Fair on April 26, 2023. Its detailed inspections use a separate scale. The place link comes from a unique match on the provincial structure ID.
 <!-- /coolcode:guide -->
 
-[Browse bridge inspection histories](https://coolcode.ca/bridgeledger/bridges/) for named structures with two or more qualifying inspection dates on one rating scale. Each profile links to the cited release pages and opens that structure and inspection level in the explorer.
+[Browse bridge inspection histories](https://coolcode.ca/bridgeledger/bridges/) for the harbour profiles and named structures with two or more qualifying inspection dates on one rating scale. Each inspection profile links to the cited release pages and opens that structure and inspection level in the explorer.
 
 ## Sources and interpretation
 
-The 2020 information release supplies entries for the two county prefixes ANN and HFX. The 2023 scan contributes 28 reviewed structures from PDF pages 3, 100 and 103. The first edition has 727 structures and 1,619 distinct inspection records. A case can appear in both releases. Identical inspection details share one history entry with both citations. The CSV preserves a row for each supporting source.
+The 2020 information release supplies entries for the two county prefixes ANN and HFX. The 2023 scan contributes selected rows for 48 structures from PDF pages 3, 100, 103 and 113. The edition has 727 inspected structures and 1,654 distinct inspection records. A case can appear in both releases. Identical inspection details share one history entry with both citations. The CSV preserves a row for each supporting source.
+
+On PDF page 113 (printed page 112), HFX451 has two inspections dated December 13, 2022. HFX457 has only the earlier release here. The transcription skips HFX452 and HFX453 because their direction labels switch between releases. The scan repeats an identical HFX458 row, included once.
+
+The [MacKay](https://coolcode.ca/bridgeledger/bridges/mackay/) and [Macdonald](https://coolcode.ca/bridgeledger/bridges/macdonald/) profiles use [Halifax Harbour Bridges](https://halifaxharbourbridges.ca/about/) histories and linked project material. The agency describes annual inspections. Neither span has comparable ratings in this edition. Both profiles stay outside inspection counts, exports and comparisons. Review the dated references in `web/data/harbour.json` manually when updating these profiles.
 
 Level 1 uses 1 (Poor), 2 (Fair) and 3 (Good). Level 2 uses 0–9. A Level 2v verification can leave the rating field empty. The comparison uses finalised, comparable dates of the selected inspection type. Unfinished or error-flagged records are labelled, and conflicting ratings on one date are omitted from the comparison. Use the original dated documents to interpret a change. The tool does not assess a bridge’s present condition. Coordinates are joined only on a unique provincial ID, preserving letter suffixes.
 

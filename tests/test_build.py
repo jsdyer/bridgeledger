@@ -34,6 +34,21 @@ class BuildTests(unittest.TestCase):
         self.assertFalse((self.root / "dist/private.txt").exists())
         self.assertTrue((self.root / "dist/.nojekyll").exists())
 
+    def test_harbour_profiles_are_crawlable_and_separate(self):
+        build(self.root)
+        site = self.root / "dist"
+        sitemap = (site / "sitemap.xml").read_text()
+        for key in ("mackay", "macdonald", "hfx451"):
+            self.assertIn("/bridgeledger/bridges/" + key + "/", sitemap)
+            page = (site / "bridges" / key / "index.html").read_text()
+            if key == "hfx451":
+                self.assertIn("Neither rating", page)
+                self.assertIn("#page=113", page)
+            else:
+                self.assertIn("has no inspection rating", page)
+                self.assertIn("halifaxharbourbridges.ca", page)
+                self.assertNotIn("Finalised rating", page)
+
     def test_url_matches_tool_id(self):
         self.edit(url="/different/")
         with self.assertRaises(ValueError): metadata(self.root)

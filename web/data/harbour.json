@@ -1,0 +1,31 @@
+{
+  "coverage": "Halifax Harbour Bridges describes annual inspections of both crossings. Bridge Ledger has no inspection rating for either harbour span in the records it covers.",
+  "inspectionSource": "https://halifaxharbourbridges.ca/about/",
+  "crossings": [
+    {
+      "id": "mackay",
+      "name": "A. Murray MacKay Bridge",
+      "aliases": "new bridge narrows",
+      "intro": "The newer Halifax–Dartmouth crossing opened on July 10, 1970. Its total length is about 1.2 km, including 739.9 m of suspended spans.",
+      "history": "https://halifaxharbourbridges.ca/about/mackayhistory/",
+      "event": "On July 10, 2026, Nova Scotia invited proposals to study future crossing options at the Narrows. The announcement describes the study and leaves the choice of crossing open.",
+      "eventLabel": "Read the province’s planning announcement",
+      "eventSource": "https://news.novascotia.ca/en/2026/07/10/province-planning-future-murray-mackay-bridge"
+    },
+    {
+      "id": "macdonald",
+      "name": "Angus L. Macdonald Bridge",
+      "aliases": "old bridge angus lewis big lift",
+      "intro": "The older Halifax–Dartmouth crossing opened on April 2, 1955. Its total length is about 1.3 km, including 762.1 m of suspended spans.",
+      "history": "https://halifaxharbourbridges.ca/about/macdonaldhistory/",
+      "event": "In 1999 the bridge gained a third traffic lane and paths for walking and cycling. The later Big Lift replaced the suspended road deck and other components while retaining the towers and main cables.",
+      "eventLabel": "See how crews replaced the deck during the Big Lift",
+      "eventSource": "https://halifaxharbourbridges.ca/about/the-big-lift/"
+    }
+  ],
+  "approaches": {
+    "HFX451": "Barrington Street under the MacKay",
+    "HFX457": "MacKay exit ramp toward Windsor, Robie and Bedford"
+  },
+  "distinction": "Two road structures share the MacKay name. HFX451 identifies the Barrington Street structure and HFX457 identifies an exit ramp. Each rating applies only to its own road structure. Neither rating describes the harbour crossing."
+}

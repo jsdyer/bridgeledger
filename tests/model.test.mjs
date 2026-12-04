@@ -45,3 +45,19 @@ test("unfinalised, flagged and contradictory dates stay out of comparisons", () 
     "HFX146",
   );
 });
+
+test("harbour spans stay separate from the two road structures and inspection counts", () => {
+  const harbour = JSON.parse(readFileSync(new URL("../web/data/harbour.json", import.meta.url)));
+  const catalog = [...edition.bridges, ...harbour.crossings];
+  const ids = (q, scope = "all") => scopeBridges(catalog, q, scope).map(b => b.id);
+  assert.deepEqual(ids("Halifax Mc Kay bridge"), ["mackay", "HFX451", "HFX457"]);
+  assert.deepEqual(ids("MacKay", "both"), ["HFX451"]);
+  assert.deepEqual(ids("Mac Donald Bridge", "HFX"), ["macdonald"]);
+  assert.deepEqual(ids("old bridge", "harbour"), ["macdonald"]);
+  assert.deepEqual(ids("Halifax Harbor bridges"), ["mackay", "macdonald"]);
+  assert.deepEqual(ids("HFX-00457"), ["HFX457"]);
+  const [road] = scopeBridges(catalog, "HFX451", "both");
+  assert.equal(road.visits[0].evidence[0].page, 113);
+  assert.equal(road.visits[0].date, "2022-12-13");
+  assert.equal(edition.count, edition.bridges.reduce((n,b) => n + b.visits.length, 0));
+});

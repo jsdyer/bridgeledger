@@ -12,11 +12,13 @@ import {
 import { scopeBridges, rating, comparable } from "./model.mjs";
 try {
   const data = await loadEdition("inspection records");
-  const catalog = data.bridges.sort(
+  const harbour = await fetch("./data/harbour.json").then(r => r.json());
+  const catalog = [...data.bridges, ...harbour.crossings].sort(
     (a, b) => a.name.localeCompare(b.name) || a.id.localeCompare(b.id),
   );
   choices("scope", [
     ["all", "All covered structures"],
+    ["harbour", "Halifax Harbour crossings"],
     ["both", "Includes 2023 transcription"],
     ["HFX", "Halifax County"],
     ["ANN", "Annapolis County"],
@@ -28,11 +30,41 @@ try {
     ["all", "All inspection types"],
   ]);
   const named = new Map(catalog.map((b) => [b.id, b]));
+  const approach = b => harbour.approaches[b.id];
+  function label(b) {
+    if (b.history) return b.name + " · Harbour crossing · No rating here";
+    return approach(b) ? approach(b) + " · Road structure " + b.id : b.name + " · " + b.id;
+  }
+  function related(b) {
+    const panel = byId("related");
+    panel.replaceChildren();
+    if (!b || (!b.history && !approach(b))) return;
+    const buttons = element("div");
+    buttons.className = "actions";
+    const group = b.id === "macdonald" ? harbour.crossings :
+      [named.get("mackay"), ...Object.keys(harbour.approaches).map(id => named.get(id))];
+    panel.append(element("p", b.id === "macdonald" ? "Both Halifax Harbour crossings" : harbour.distinction));
+    for (const item of group) {
+      const button = element("button", label(item));
+      button.setAttribute("aria-pressed", String(item === b));
+      button.onclick = () => {
+        byId("scope").value = "all";
+        byId("search").value = item.id === "macdonald" ? "Macdonald" : "MacKay";
+        filter(item.id);
+        panel.querySelector('[aria-pressed="true"]').focus({preventScroll: true});
+      };
+      buttons.append(button);
+    }
+    panel.append(buttons);
+  }
   let csv = [];
   function render() {
     const b = named.get(byId("bridge").value),
       level = byId("level").value;
-    byId("location").replaceChildren();
+    related(b);
+    for (const id of ["location", "details", "permalink", "context", "visits", "finding"]) byId(id).replaceChildren();
+    for (const id of ["type", "records", "ratings"]) byId(id).hidden = !b || !!b.history;
+    csv = [];
     byId("csv").disabled = !b;
     if (!b) {
       byId("structure").textContent = "";
@@ -41,7 +73,20 @@ try {
       byId("visits").replaceChildren();
       return;
     }
-    byId("structure").textContent = b.name + " · " + b.id;
+    byId("structure").textContent = b.history ? b.name : label(b);
+    const query = "?id=" + encodeURIComponent(b.id) + (b.history ? "" : "&level=" + level);
+    byId("permalink").append(sourceLink("Link to this selection", query));
+    if (b.history) {
+      byId("csv").disabled = true;
+      byId("context").textContent = b.intro;
+      byId("finding").append(harbour.coverage, " ", sourceLink("How annual inspections guide maintenance", harbour.inspectionSource));
+      byId("details").append(element("p", b.event), sourceLink(b.eventLabel, b.eventSource),
+        element("br"), sourceLink("Bridge history and dimensions from Halifax Harbour Bridges", b.history));
+      byId("permalink").append(" · ", sourceLink("Read the bridge profile", "./bridges/" + b.id + "/"));
+      return;
+    }
+    if (approach(b)) byId("context").textContent = "Public Works lists this road structure as “" + b.name + "”.";
+
     if (b.location) {
       const [lat, lon] = b.location;
       byId("location").append(
@@ -153,7 +198,7 @@ try {
         ]);
     byId("csv").disabled = rows.length === 0;
   }
-  function filter(preferred = byId("bridge").value) {
+  function filter(preferred) {
     const found = scopeBridges(
       catalog,
       byId("search").value,
@@ -161,11 +206,14 @@ try {
     );
     choices(
       "bridge",
-      found.map((b) => [b.id, b.name + " · " + b.id]),
+      found.map((b) => [b.id, label(b)]),
     );
     if (found.some((b) => b.id === preferred)) byId("bridge").value = preferred;
     byId("matchcount").textContent =
-      number(found.length) + " of " + number(catalog.length) + " structures";
+      number(found.length) + " matching · Search covers " + number(data.bridges.length) + " inspected structures and two harbour profiles.";
+    if (byId("scope").value !== "all") {
+      byId("matchcount").append(" ", sourceLink("Search all records", "?q=" + encodeURIComponent(byId("search").value)));
+    }
     render();
   }
   byId("search").oninput = () => filter();
@@ -173,9 +221,24 @@ try {
   byId("bridge").onchange = render;
   byId("level").onchange = render;
   byId("csv").onclick = () => downloadCsv("bridge-inspections.csv", csv);
+  for (const link of document.querySelectorAll(".actions a[href^='?id=']")) {
+    link.onclick = event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const id = new URL(link.href).searchParams.get("id");
+      byId("scope").value = "all";
+      byId("level").value = "1";
+      byId("search").value = named.get(id).history ? named.get(id).name.split(" ").at(-2) : "";
+      filter(id);
+      byId("structure").focus({ preventScroll: true });
+      byId("related").scrollIntoView({ block: "start" });
+    };
+  }
   const params = new URLSearchParams(location.search);
   if (["1", "2", "2v", "all"].includes(params.get("level"))) byId("level").value = params.get("level");
-  filter(params.get("id") || "ANN002");
+  const id = params.get("id");
+  byId("search").value = params.get("q") || (named.get(id)?.history ? id : "");
+  filter(id || "ANN002");
 } catch {
   failed();
 }

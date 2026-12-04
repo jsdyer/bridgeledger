@@ -1,7 +1,7 @@
 {
   "id": "bridgeledger",
   "title": "Bridge Ledger",
-  "description": "Look up historical Nova Scotia bridge inspections and compare dated ratings on the same scale.",
+  "description": "Find the MacKay and Macdonald bridges in Halifax, distinguish nearby ramps and compare historical Nova Scotia road structure inspections.",
   "category": "disclosures",
   "tags": [
     "Nova Scotia",
@@ -10,7 +10,11 @@
     "bridges",
     "inspections",
     "FOIPOP",
-    "public works"
+    "public works",
+    "MacKay Bridge",
+    "Macdonald Bridge",
+    "Halifax Harbour",
+    "Dartmouth"
   ],
   "icon": "landmark",
   "url": "/bridgeledger/",
@@ -19,7 +23,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Two provincial information releases record bridge inspection dates, types and ratings. The NS Structures Database supplies locations by structure ID.",
+    "detail": "Public Works releases supply dated inspections in Halifax and Annapolis counties. The provincial registry supplies locations. Two separate Halifax Harbour Bridges profiles have histories without ratings.",
     "cadence": "Monthly",
     "probes": [
       {

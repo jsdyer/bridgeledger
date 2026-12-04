@@ -41,7 +41,7 @@ def publish(stage, tool, folder, directory_title, directory_intro, records):
     directory_url = root + folder + "/"
     root_link = link(root, tool["title"])
     nav = root_link + " " + link(directory_url, directory_title)
-    urls = [directory_url]
+    urls = [root, directory_url]
     entries = []
     for key, label, title, intro, body in sorted(records, key=lambda record: record[1].casefold()):
         if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", key):

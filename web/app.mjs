@@ -57,11 +57,48 @@ try {
     }
     panel.append(buttons);
   }
+  function evidenceLinks(row) {
+    const links = element("span");
+    for (const [i, evidence] of row.evidence.entries()) {
+      if (i) links.append(" · ");
+      links.append(sourceLink(
+        evidence.release + " PDF p. " + evidence.page,
+        data.sources[evidence.release] + "#page=" + evidence.page,
+      ));
+    }
+    return links;
+  }
+
+  // Each cell is a possible rating. Never plot different inspection scales together.
+  function comparison(rows, level) {
+    const group = element("div");
+    group.className = "comparison";
+    const min = level === "1" ? 1 : 0;
+    const max = level === "1" ? 3 : 9;
+    for (const row of rows) {
+      const card = element("div");
+      card.className = "reading";
+      const scale = element("div");
+      scale.className = "scale";
+      scale.setAttribute("aria-hidden", "true");
+      for (let i = min; i <= max; i++) {
+        const cell = element("span", i);
+        if (i === row.rating) cell.className = "chosen";
+        scale.append(cell);
+      }
+      card.append(element("time", row.date), element("strong", rating(level, row.rating)), scale, evidenceLinks(row));
+      group.append(card);
+    }
+    return group;
+  }
+
   let csv = [];
   function render() {
     const b = named.get(byId("bridge").value),
       level = byId("level").value;
     related(b);
+    byId("jump").hidden = !b;
+    byId("kind").textContent = !b ? "Search results" : b.history ? "Harbour crossing · History" : "Provincial inspection record";
     for (const id of ["location", "details", "permalink", "context", "visits", "finding"]) byId(id).replaceChildren();
     for (const id of ["type", "records", "ratings"]) byId(id).hidden = !b || !!b.history;
     csv = [];
@@ -112,32 +149,20 @@ try {
       byId("location").textContent =
         "No unique coordinate match in the provincial registry.";
     const rows = b.visits.filter((r) => level === "all" || r.level === level);
-    const comparableRows = comparable(rows, level),
-      a = comparableRows[0],
-      z = comparableRows.at(-1);
+    const comparableRows = comparable(rows, level);
     if (level === "all")
       byId("finding").textContent =
         "Choose an inspection type to compare ratings on its own scale.";
     else if (level === "2v")
       byId("finding").textContent =
         "Verification entries refer to an earlier Level 2 inspection. Its rating can be read in the Level 2 history.";
-    else if (a && z && a !== z)
-      byId("finding").textContent =
-        "Finalised Level " +
-        level +
-        " · " +
-        a.date +
-        " was " +
-        rating(level, a.rating) +
-        ". On " +
-        z.date +
-        " the recorded rating was " +
-        rating(level, z.rating) +
-        ".";
-    else
-      byId("finding").textContent = a
-        ? "One distinct date has a finalised numerical rating for this inspection type."
-        : "This selection has no finalised numerical rating in the included records.";
+    else if (comparableRows.length) {
+      byId("finding").append(
+        comparison(comparableRows, level),
+        element("p", "Finalised Level " + level + " ratings at the dates shown. Open a PDF page to check the original record."),
+      );
+    }
+    else byId("finding").textContent = "This selection has no finalised numerical rating in the included records.";
     table(
       "visits",
       [
@@ -148,16 +173,6 @@ try {
         "Released evidence",
       ],
       rows.map((r) => {
-        const sources = element("span");
-        for (const [i, e] of r.evidence.entries()) {
-          if (i) sources.append(" · ");
-          sources.append(
-            sourceLink(
-              e.release + " PDF p. " + e.page,
-              data.sources[e.release] + "#page=" + e.page,
-            ),
-          );
-        }
         const state =
           (r.finalised ? "Finalised" : "Unfinished") +
           (r.evidence.some((e) => e.inError) ? " · flagged in error" : "");
@@ -166,7 +181,7 @@ try {
           "Level " + r.level,
           rating(r.level, r.rating),
           state,
-          sources,
+          evidenceLinks(r),
         ];
       }),
     );
@@ -217,6 +232,12 @@ try {
     render();
   }
   byId("search").oninput = () => filter();
+  byId("search").onkeydown = event => {
+    if (event.key === "Enter" && !event.isComposing && byId("bridge").value) {
+      event.preventDefault();
+      byId("structure").focus();
+    }
+  };
   byId("scope").onchange = () => filter();
   byId("bridge").onchange = render;
   byId("level").onchange = render;
@@ -231,7 +252,7 @@ try {
       byId("search").value = named.get(id).history ? named.get(id).name.split(" ").at(-2) : "";
       filter(id);
       byId("structure").focus({ preventScroll: true });
-      byId("related").scrollIntoView({ block: "start" });
+      byId("structure").scrollIntoView({ block: "nearest" });
     };
   }
   const params = new URLSearchParams(location.search);

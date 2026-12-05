@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="description" content="{{DESCRIPTION}}" />
     <title>Halifax Harbour Bridges and Nova Scotia Inspection History · CoolCode</title>
+    <link rel="icon" type="image/svg+xml" href="./span.svg" />
+    <meta name="theme-color" content="#10366b" />
     <link rel="stylesheet" href="./style.css" />
     <script type="module" src="./app.mjs"></script>
   <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
@@ -18,30 +20,25 @@
           ><a href="./bridges/">Browse bridge histories</a>
         </nav>
         <div class="mast">
+          <div class="kicker">Nova Scotia · Inspection archive</div>
           <h1>{{TITLE}}</h1>
           <p>
-            Compare historical inspections in Halifax and Annapolis counties. The two Halifax Harbour crossings have separate profiles with bridge histories and no ratings.
+            Compare past inspections in Halifax and Annapolis counties, or explore the history of the two Halifax Harbour crossings.
           </p>
         </div>
       </div>
     </header>
     <main class="wrap">
       <p id="edition" role="status">Loading the published records…</p>
-      <section>
-        <h2>Look up a bridge</h2>
-        <p>Looking for the Halifax–Dartmouth crossings? Open either bridge, or try a structure with dated inspections.</p>
-        <p class="actions">
-          <a href="?id=mackay">MacKay Bridge</a>
-          <a href="?id=macdonald">Macdonald Bridge</a>
-          <a href="?id=HFX146">Shad Bay inspections</a>
-          <a href="?id=ANN002">Anderson Brook inspections</a>
-        </p>
+      <div class="explorer">
+        <section class="lookup">
+          <h2>Look up a bridge</h2>
         <div class="controls">
           <label class="wide"
             >Bridge name or structure ID<input
               type="search"
               id="search"
-              placeholder="MacKay, Macdonald, Shad Bay, HFX146…" /></label
+              placeholder="MacKay, Shad Bay, HFX146…" /></label
           ><label>Records in view<select id="scope"></select></label
           >
         </div>
@@ -51,13 +48,28 @@
           ></label>
         </div>
         <p id="matchcount" class="hint" role="status"></p>
-        <div id="related"></div>
+        <a id="jump" href="#structure" hidden>View selected record ↓</a>
+        <h3>Compare dated ratings</h3>
+        <div class="actions">
+          <a href="?id=ANN002">Anderson Brook</a>
+          <a href="?id=HFX146">Shad Bay</a>
+        </div>
+        <h3>Harbour histories without ratings</h3>
+        <div class="actions">
+          <a href="?id=mackay">MacKay Bridge</a>
+          <a href="?id=macdonald">Macdonald Bridge</a>
+        </div>
+        </section>
+        <section class="result" aria-label="Selected record">
+        <div id="kind" class="kicker"></div>
         <h2 id="structure" tabindex="-1"></h2>
         <p id="context"></p>
+        <div id="related"></div>
         <label id="type">Inspection type<select id="level"></select></label>
-        <p id="location"></p>
+
         <div id="finding" class="feature" aria-live="polite"></div>
         <div id="details"></div>
+        <p id="location"></p>
         <div id="records">
         <div
           class="scroll"
@@ -75,7 +87,9 @@
         </button>
         </div>
         <p id="permalink"></p>
-      </section>
+        <a class="back" href="#search">↑ Find another bridge</a>
+        </section>
+      </div>
       <section id="ratings">
         <h2>Read the ratings</h2>
         <p>

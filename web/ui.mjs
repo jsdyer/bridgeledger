@@ -22,8 +22,9 @@ export function table(id, headers, rows) {
   head.append(titles);
   for (const values of rows) {
     const row = element("tr");
-    for (const value of values) {
+    for (const [i, value] of values.entries()) {
       const cell = element("td");
+      cell.dataset.label = headers[i];
       if (value instanceof Node) cell.append(value);
       else cell.textContent = value ?? "Unreported";
       row.append(cell);

@@ -7,7 +7,7 @@ Look up both Halifax Harbour crossings and search road structures in Halifax and
 ## Try it
 
 <!-- coolcode:guide -->
-Search MacKay to see the harbour crossing alongside two distinct road structures. Only the Barrington Street structure and the exit ramp have ratings here. Search Macdonald or Old Bridge for the other harbour crossing. For a comparison, Anderson Brook Bridge in Annapolis County received a general rating of Good on April 22, 2020 and Fair on April 26, 2023. Its detailed inspections use a separate scale. The place link comes from a unique match on the provincial structure ID.
+Search MacKay to see the harbour crossing alongside two distinct road structures. Only the Barrington Street structure and the exit ramp have ratings here. Search Macdonald or Old Bridge for the other harbour crossing. For a comparison, Anderson Brook Bridge in Annapolis County received a general rating of Good on April 22, 2020 and Fair on April 26, 2023. Each dated rating highlights its position on the inspection scale and links to the original PDF page. Detailed inspections use a separate scale. Press Enter in the search box to jump to the selected record. The place link comes from a unique match on the provincial structure ID.
 <!-- /coolcode:guide -->
 
 [Browse bridge inspection histories](https://coolcode.ca/bridgeledger/bridges/) for the harbour profiles and named structures with two or more qualifying inspection dates on one rating scale. Each inspection profile links to the cited release pages and opens that structure and inspection level in the explorer.

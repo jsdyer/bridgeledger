@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 166" fill="none">
+  <!-- Decorative schematic of a suspension span, without measured dimensions. -->
+  <g stroke="#9dd5fa">
+    <path stroke-dasharray="5 4" opacity=".7" d="M106 2v161M374 2v161M2 112h476"/>
+    <path d="M14 133h452M23 140h65m38 0h58m15 0h62m31 0h52m52 0h60M69 147h76m115 0h56m44 0h48"/>
+    <path d="M106 157h268m-268-6 5 12m263-12-5 12M6 8h16M14 0v16m444-8h16m-8-8v16"/>
+    <path d="M34 95v12m18-28v28m18-46v46m18-69v69m36-69v69m18-52v52m18-38v38m18-28v28m18-20v20m18-15v15m18-13v13m16-13v13m18-15v15m18-20v20m18-28v28m18-38v38m18-52v52m18-69v69m36-69v69m18-46v46m18-28v28m18-12v12"/>
+  </g>
+  <g stroke="#fff" stroke-width="2">
+    <path d="M17 107Q65 74 106 16Q240 172 374 16Q415 74 463 107"/>
+    <path fill="#143f79" d="M99 129l3-119h8l3 119zm268 0 3-119h8l3 119z"/>
+    <path d="M93 133v-7h26v7m242 0v-7h26v7M10 117h460M16 117v15m448-15v15"/>
+  </g>
+  <path stroke="#ffb04a" stroke-width="5" d="M10 109h460"/>
+</svg>

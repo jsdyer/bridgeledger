@@ -49,6 +49,14 @@ class BuildTests(unittest.TestCase):
                 self.assertIn("halifaxharbourbridges.ca", page)
                 self.assertNotIn("Finalised rating", page)
 
+    def test_all_pages_use_the_project_mark(self):
+        build(self.root)
+        site = self.root / "dist"
+        for page in site.rglob("index.html"):
+            prefix = "../" * len(page.parent.relative_to(site).parts) or "./"
+            self.assertIn(f'rel="icon" type="image/svg+xml" href="{prefix}span.svg"', page.read_text())
+            self.assertTrue((page.parent / prefix / "span.svg").is_file())
+
     def test_url_matches_tool_id(self):
         self.edit(url="/different/")
         with self.assertRaises(ValueError): metadata(self.root)

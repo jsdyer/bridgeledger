@@ -33,11 +33,21 @@ def main():
                 page.wait_for_function("document.querySelector('#edition').textContent.includes('UTC')")
                 assert "Good" in page.locator("#finding").inner_text()
                 assert "Fair" in page.locator("#finding").inner_text()
+                assert page.locator(".scale .chosen").all_text_contents() == ["3", "2"]
+                assert "#page=" in page.locator(".reading a").first.get_attribute("href")
+                page.locator("#level").select_option("2")
+                assert page.locator(".scale").first.locator("span").count() == 10
+                page.locator("#level").select_option("1")
+                page.screenshot(path=str(screenshots / "comparison.png"))
                 page.locator("#search").fill("unlisted 00000")
+                assert not page.locator(".comparison").count()
                 assert page.locator("#csv").is_disabled()
                 page.locator("#search").fill("Shad Bay")
                 assert "HFX146" in page.locator("#structure").inner_text()
+                page.locator("#search").press("Enter")
+                assert page.locator("#structure").evaluate("el => el === document.activeElement")
                 page.locator("#level").select_option("all")
+                assert not page.locator(".comparison").count()
                 assert "Choose an inspection type" in page.locator("#finding").inner_text()
                 assert "#page=" in page.locator("#visits a").first.get_attribute("href")
                 with page.expect_download() as capture:
@@ -74,6 +84,11 @@ def main():
                 page.locator("#permalink a").first.click()
                 page.locator("#related button").first.wait_for()
                 assert page.locator("#bridge").input_value() == "mackay"
+                page.set_viewport_size({"width": 320, "height": 800})
+                for route in ("", "bridges/", "bridges/ann002/", "bridges/mackay/"):
+                    page.goto(f"http://127.0.0.1:{server.server_port}/bridgeledger/" + route)
+                    assert page.locator('link[rel="icon"]').evaluate("el => el.href.endsWith('/bridgeledger/span.svg')")
+                    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), route
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: source records, filters, CSV download and mobile layout")
